@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deva Prakash N – Portfolio</title>
+<meta name="claude:search" content="A single-page personal portfolio for Deva Prakash N, a computer science graduate from Coimbatore. It shows his skills, a student information system project, a networking and surveillance internship, education and hobbies. Styled like a trail map with contour lines, built with only HTML and CSS. Also known as a resume website or fresher portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef2ee; --surface:#fbfdfb; --ink:#14302b; --muted:#4d6862;
+  --line:#c5d3cc; --glacier:#2a6a8a; --trail:#e3b02a; --on-trail:#14302b;
+  --contour:#d3dfd8;
+  --head:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0f1f1c; --surface:#16302b; --ink:#e6efe9; --muted:#9db6ae;
+    --line:#2b4a43; --glacier:#7fc0dd; --trail:#e8b931; --on-trail:#14302b;
+    --contour:#193029;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0f1f1c; --surface:#16302b; --ink:#e6efe9; --muted:#9db6ae;
+  --line:#2b4a43; --glacier:#7fc0dd; --trail:#e8b931; --on-trail:#14302b;
+  --contour:#193029;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.15rem;line-height:1.65}
+a{color:var(--glacier)}
+a:focus-visible{outline:3px solid var(--trail);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+p{margin:0}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.5rem}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:30}
+.nav .wrap{display:flex;gap:1.25rem;align-items:center;justify-content:space-between;padding-top:.8rem;padding-bottom:.8rem;flex-wrap:wrap}
+.nav b{font-family:var(--head);font-weight:800;font-size:1.1rem}
+.nav ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-family:var(--head);font-weight:500;font-size:.95rem}
+.nav a{color:var(--ink);text-decoration:none;padding:.2rem 0;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--trail)}
+
+/* hero: contour-map backdrop */
+.hero{
+  background:
+    repeating-radial-gradient(circle at 78% 30%,transparent 0 22px,var(--contour) 22px 24px),
+    repeating-radial-gradient(circle at 12% 95%,transparent 0 30px,var(--contour) 30px 32px),
+    var(--paper);
+  padding:clamp(4rem,12vw,8rem) 0 clamp(3rem,8vw,5rem);
+  border-bottom:1px solid var(--line);
+}
+.hero h1{font-weight:800;font-size:clamp(3.2rem,12vw,8rem);letter-spacing:-.03em}
+.hero .role{font-family:var(--head);font-weight:500;font-size:clamp(1.2rem,3vw,1.7rem);margin-top:1.2rem;color:var(--glacier)}
+.hero .lede{max-width:38rem;margin-top:1.4rem;font-size:1.3rem;background:color-mix(in srgb,var(--paper) 80%,transparent)}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.btn{font-family:var(--head);font-weight:700;text-decoration:none;padding:.8rem 1.3rem;border-radius:.3rem;border:2px solid var(--ink);color:var(--ink);background:transparent}
+.btn.main{background:var(--trail);color:var(--on-trail);border-color:var(--trail)}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .15s}
+
+/* sections */
+section{padding:clamp(3rem,8vw,5rem) 0;border-bottom:1px solid var(--line)}
+.sec{display:grid;grid-template-columns:11rem 1fr;gap:2rem}
+.sec>h2{font-size:1.6rem;font-weight:700}
+@media (max-width:42rem){.sec{grid-template-columns:1fr;gap:1.2rem}}
+
+/* project + internship */
+.item h3{font-size:1.6rem;font-weight:700}
+.item .meta{color:var(--muted);font-style:italic;margin:.3rem 0 .9rem}
+.item p{max-width:40rem}
+.item+.item{margin-top:2.5rem;padding-top:2.5rem;border-top:1px dashed var(--line)}
+.item ul{margin:.8rem 0 0;padding-left:1.2rem;max-width:40rem}
+.item li+li{margin-top:.5rem}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.1rem;padding:0;list-style:none}
+.tags li{font-family:var(--head);font-size:.9rem;font-weight:500;padding:.25rem .7rem;border:1px solid var(--glacier);border-radius:2rem;color:var(--glacier)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.8rem;list-style:none;margin:0;padding:0}
+.skills li{font-family:var(--head);font-weight:700;font-size:1.15rem;padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--trail)}
+.skills li:nth-child(even){border-left-color:var(--glacier)}
+
+/* education trail */
+.trail{list-style:none;margin:0;padding:0 0 0 2rem;position:relative}
+.trail::before{content:"";position:absolute;left:.55rem;top:.6rem;bottom:.6rem;border-left:3px dashed var(--glacier)}
+.trail li{position:relative;padding-bottom:2rem}
+.trail li:last-child{padding-bottom:0}
+.trail li::before{content:"";position:absolute;left:-2rem;top:.45rem;width:1.15rem;height:1.15rem;background:var(--trail);border:3px solid var(--paper);outline:2px solid var(--ink);border-radius:50%}
+.trail h3{font-size:1.3rem;font-weight:700}
+.trail .meta{color:var(--muted)}
+.score{display:inline-block;font-family:var(--head);font-weight:700;font-size:.95rem;background:var(--ink);color:var(--paper);padding:.1rem .55rem;border-radius:.2rem;margin-top:.4rem}
+
+/* languages + hobbies */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:2rem}
+.two h3{font-size:1.15rem;margin-bottom:.8rem}
+.plain{list-style:none;margin:0;padding:0}
+.plain li{padding:.45rem 0;border-bottom:1px solid var(--line)}
+
+/* contact */
+.contact{background:var(--ink);color:var(--paper);border-bottom:0}
+.contact h2{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;max-width:30rem}
+.contact p{margin-top:1rem;max-width:34rem;opacity:.9}
+.contact .links{margin-top:2rem;display:grid;gap:.6rem;font-family:var(--head);font-size:1.25rem;font-weight:500}
+.contact a{color:var(--trail)}
+.contact .where{margin-top:1.6rem;font-style:italic;opacity:.8}
+.contact a:focus-visible{outline-color:var(--paper)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .contact{background:var(--surface);color:var(--ink)}}
+:root[data-theme="dark"] .contact{background:var(--surface);color:var(--ink)}
+footer{padding:1.5rem 0;font-size:.95rem;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <b>Deva Prakash N</b>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <h1>Deva Prakash N</h1>
+    <p class="role">Computer science graduate · Python, SQL and Power BI</p>
+    <p class="lede">I’m a motivated and adaptable fresher with a strong interest in technology and innovation. I’m looking to start my career at a reputable company where I can learn, contribute and grow with a team.</p>
+    <div class="btns">
+      <a class="btn main" href="#contact">Get in touch</a>
+      <a class="btn" href="#work">See my work</a>
+    </div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap sec">
+    <h2>Work</h2>
+    <div>
+      <article class="item">
+        <h3>Student Information System</h3>
+        <p class="meta">Project, 2025 to present</p>
+        <p>A web application for managing student data: personal details, attendance, grades and course information. I focused on efficient data handling, a friendly interface, and secure access with separate views for admins and students.</p>
+        <ul class="tags" aria-label="Project focus">
+          <li>Data management</li>
+          <li>Admin and student access</li>
+          <li>User-friendly UI</li>
+        </ul>
+      </article>
+      <article class="item">
+        <h3>Bluefox Technologies</h3>
+        <p class="meta">Internship, April to May 2026 (2 months)</p>
+        <ul>
+          <li>Built a strong understanding of basic networking concepts.</li>
+          <li>Worked with clients on site to resolve technical issues on surveillance systems and keep them satisfied.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap sec">
+    <h2>Skills</h2>
+    <ul class="skills">
+      <li>Python</li>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>SQL</li>
+      <li>Power BI</li>
+    </ul>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap sec">
+    <h2>Education</h2>
+    <ol class="trail">
+      <li>
+        <h3>Sri Ambal Public School (CBSE)</h3>
+        <p class="meta">Computer Science, 2021 to 2022</p>
+        <span class="score">69%</span>
+      </li>
+      <li>
+        <h3>CMS College of Science and Commerce</h3>
+        <p class="meta">Bachelor’s degree in Computer Science, 2022 to 2025</p>
+        <span class="score">70%</span>
+      </li>
+      <li>
+        <h3>Sri Krishna College of Arts and Science</h3>
+        <p class="meta">Master’s degree in Computer Science</p>
+        <span class="score">70%</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap sec">
+    <h2>Beyond the screen</h2>
+    <div class="two">
+      <div>
+        <h3>Languages</h3>
+        <ul class="plain">
+          <li>English</li>
+          <li>Tamil</li>
+          <li>Kannada</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hobbies and interests</h3>
+        <ul class="plain">
+          <li>Trekking and adventure travel</li>
+          <li>Exploring new places and cultures</li>
+          <li>Outdoor games and physical activities</li>
+          <li>Drawing and creative sketching</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let’s work together</h2>
+    <p>I’m confident I can contribute positively and grow within your organization if given the opportunity.</p>
+    <div class="links">
+      <a href="mailto:devaprakash638@gmail.com">devaprakash638@gmail.com</a>
+      <a href="tel:+919159208606">+91 91592 08606</a>
+    </div>
+    <p class="where">Mettupalayam, Coimbatore</p>
+  </div>
+</section>
+</main>
+
+<footer>© Deva Prakash N</footer>
+</body>
+</html>
